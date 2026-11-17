@@ -1,7 +1,7 @@
 import "./globals.css";
 
-import NavBar from "@/components/navbar";
-import Footer from "@/components/footer";
+import NavBar from "@/src/components/navbar";
+import Footer from "@/src/components/footer";
 
 export default function RootLayout({
   children,
