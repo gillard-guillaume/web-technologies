@@ -9,18 +9,21 @@ type blogArticle = {
   date: Date;
 };
 
-const articleList: blogArticle[];
-
-export async function getTasks() {
-  "use cache";
-  cacheTag("articleCache");
-  return articleList;
-}
+const articleList: blogArticle[] = [];
 
 export async function createArticle(form: FormData) {
-  const newArticle: blogArticle = form.get("inputArticle");
+  const newArticle: blogArticle = {
+    title: form.get("title") as string,
+    content: form.get("content") as string,
+    author: form.get("author") as string,
+    date: new Date(form.get("date") as string),
+  };
   if (newArticle) {
     articleList.push(newArticle);
   }
   updateTag("articleCache");
+}
+
+export async function getArticles() {
+  return articleList;
 }
