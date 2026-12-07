@@ -1,3 +1,7 @@
+/**
+ * Database Schema
+ * Defines the structure of the database tables.
+ */
 import { boolean, pgTable, text, uuid } from "drizzle-orm/pg-core";
 
 export const tasksTable = pgTable("tasks", {
