@@ -1,7 +1,11 @@
+import { connection } from "next/server";
 import { db } from "@/src/db";
 import { sql } from "drizzle-orm";
 
 export async function GET() {
+  // Empêche l'exécution pendant la génération statique.
+  await connection();
+
   try {
     await db.execute(sql`SELECT 1`);
 

@@ -1,6 +1,10 @@
+import { connection } from "next/server";
 import { createTask, getTasks } from "@/src/lib/tasks";
 
+export const instant = false;
+
 export default async function TodoPage() {
+  await connection();
   const taskList = await getTasks();
   return (
     <section>
