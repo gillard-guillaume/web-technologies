@@ -1,7 +1,6 @@
-import { ReactNode } from "react";
 import Link from "next/link";
 
-export default function Footer(props: {}) {
+export default function Footer() {
   return (
     <footer className="bg-green-950 p-4">
       <ul className="flex space-x-4">

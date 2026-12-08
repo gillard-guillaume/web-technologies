@@ -8,7 +8,7 @@ import { tasksTable } from "@/src/db/schema";
 
 // indicatif mais read bar le bundler(compilateur)
 
-const taskList: string[] = ["Learning async/await", "listenning"];
+//const taskList: string[] = ["Learning async/await", "listenning"];
 
 export async function getTasks() {
   "use cache";

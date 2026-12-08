@@ -1,6 +1,6 @@
 import { createTask, getTasks } from "@/src/lib/tasks";
 
-export default async function () {
+export default async function Todo() {
   const taskList = await getTasks();
   return (
     <section>

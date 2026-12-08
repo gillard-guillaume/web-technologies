@@ -1,6 +1,6 @@
 "use server";
 
-import { cacheTag, updateTag } from "next/cache";
+import { updateTag } from "next/cache";
 
 type blogArticle = {
   title: string;

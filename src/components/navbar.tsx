@@ -1,9 +1,6 @@
 import Link from "next/link";
-import { type ReactNode } from "react";
 
-type LayoutProps = {};
-
-export default function NavBar(props: LayoutProps) {
+export default function NavBar() {
   return (
     <>
       <nav className="bg-green-950">
