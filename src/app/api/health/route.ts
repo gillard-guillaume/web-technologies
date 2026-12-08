@@ -9,7 +9,9 @@ export async function GET() {
       status: "ok",
       database: "connected",
     });
-  } catch {
+  } catch (error) {
+    console.error("[health] Database check failed:", error);
+
     return Response.json(
       {
         status: "error",

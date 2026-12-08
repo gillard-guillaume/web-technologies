@@ -14,6 +14,7 @@ WORKDIR /app
 ARG APP_VERSION=dev
 ENV APP_VERSION=$APP_VERSION
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV DATABASE_URL="postgresql://build:build@127.0.0.1:5432/build"
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
