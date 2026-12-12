@@ -50,9 +50,8 @@ export default function CV() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
       <h1 className="mb-12 text-center text-4xl font-bold text-[#F0E5D8]">
-        Guillaume Gillard's CV
+        Guillaume Gillard&apos;s CV
       </h1>
-
       <section className="mb-12">
         <h2 className="mb-6 border-b border-[#A2C2D4]/40 pb-3 text-2xl font-bold text-[#F0E5D8]">
           Experiences
