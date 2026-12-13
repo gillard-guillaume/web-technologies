@@ -6,7 +6,7 @@ type ExperienceEntryProps = {
   description: string;
 };
 
-export function ExperienceEntry(props: ExperienceEntryProps) {
+export default function ExperienceEntry(props: ExperienceEntryProps) {
   return (
     <article className="rounded-xl border border-[#A2C2D4]/40 p-6 shadow-sm transition-shadow duration-200 hover:shadow-md">
       <h3 className="text-xl font-bold text-[#F0E5D8]">{props.title}</h3>

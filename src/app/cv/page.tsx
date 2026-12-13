@@ -1,6 +1,6 @@
-import { EducationEntry } from "@/src/components/cv-entry/education-entry";
-import { ExperienceEntry } from "@/src/components/cv-entry/experience-entry";
-import { ProjectEntry } from "@/src/components/cv-entry/project-entry";
+import EducationEntry from "@/src/components/cv-entry/education-entry";
+import ExperienceEntry from "@/src/components/cv-entry/experience-entry";
+import ProjectEntry from "@/src/components/cv-entry/project-entry";
 
 export default function CV() {
   const experiences = [

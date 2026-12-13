@@ -9,7 +9,7 @@ type EducationEntryProps = {
   description?: string;
 };
 
-export function EducationEntry(props: EducationEntryProps) {
+export default function EducationEntry(props: EducationEntryProps) {
   return (
     <article className="rounded-xl border border-[#A2C2D4]/40 p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
       <h3 className="text-xl font-bold text-[#F0E5D8]">{props.title}</h3>
