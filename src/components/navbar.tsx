@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 
 import { getCurrentUser, logout } from "@/src/lib/auth";
@@ -10,6 +11,8 @@ const navLinks = [
 ];
 
 export default async function NavBar() {
+  await connection();
+
   let user = null;
 
   try {
