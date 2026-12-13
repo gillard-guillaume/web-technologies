@@ -1,4 +1,4 @@
-name: "Phase 2 — CI/CD Build & SSH Deploy"
+name: "CI/CD Build & SSH Deploy"
 
 on:
   workflow_dispatch:
