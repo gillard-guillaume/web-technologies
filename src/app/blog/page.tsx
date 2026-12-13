@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 
 import { getArticles } from "@/src/lib/blog";
@@ -7,6 +8,8 @@ import ArticleList from "@/src/components/blog/article-list";
 import ArticleForm from "@/src/components/blog/article-form";
 
 export default async function Blog() {
+  await connection();
+
   let user = null;
   let articlesList = null;
 
