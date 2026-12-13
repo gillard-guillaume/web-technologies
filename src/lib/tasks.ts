@@ -1,14 +1,9 @@
 "use server";
 import { updateTag } from "next/cache";
-//import { headers } from "next/headers";
 import { cacheTag } from "next/cache";
-//import { redirect } from "next/navigation";
 import { db } from "@/src/db";
 import { tasksTable } from "@/src/db/schema";
-
-// indicatif mais read bar le bundler(compilateur)
-
-//const taskList: string[] = ["Learning async/await", "listenning"];
+import { eq } from "drizzle-orm";
 
 export async function getTasks() {
   "use cache";
@@ -17,13 +12,32 @@ export async function getTasks() {
   return taskList;
 }
 
-export async function createTask(Taskform: FormData) {
-  const newTask = Taskform.get("inputTask")?.toString();
+export async function createTask(createTaskForm: FormData) {
+  const newTask = createTaskForm.get("inputTask")?.toString();
   if (newTask) {
     await db.insert(tasksTable).values({ title: newTask });
   }
   updateTag("taskCache");
-  //Full reload
-  //const currentPage = (await headers()).get("refer");
-  //redirect(currentPage ?? "/todo");
+}
+
+export async function deleteTask(deleteTaskForm: FormData) {
+  const taskId = deleteTaskForm.get("taskId")?.toString();
+  if (!taskId) return;
+
+  await db.delete(tasksTable).where(eq(tasksTable.id, taskId));
+  updateTag("taskCache");
+}
+
+export async function toggleTaskDone(taskForm: FormData) {
+  const taskId = taskForm.get("taskId")?.toString();
+  const done = taskForm.get("done")?.toString() === "true";
+
+  if (!taskId) return;
+
+  await db
+    .update(tasksTable)
+    .set({ done: !done })
+    .where(eq(tasksTable.id, taskId));
+
+  updateTag("taskCache");
 }
