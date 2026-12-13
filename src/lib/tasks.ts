@@ -38,15 +38,13 @@ export async function createTask(
 
 export async function deleteTask(formData: FormData) {
   const taskId = formData.get("taskId")?.toString();
-  if (!taskId) return { success: false };
+  if (!taskId) return;
 
   try {
     await db.delete(tasksTable).where(eq(tasksTable.id, taskId));
     updateTag("taskCache");
-    return { success: true };
   } catch (error) {
     console.error("Failed to delete task:", error);
-    return { success: false };
   }
 }
 
@@ -54,7 +52,7 @@ export async function toggleTaskDone(taskForm: FormData) {
   const taskId = taskForm.get("taskId")?.toString();
   const done = taskForm.get("done")?.toString() === "true";
 
-  if (!taskId) return { success: false };
+  if (!taskId) return;
 
   try {
     await db
@@ -63,9 +61,7 @@ export async function toggleTaskDone(taskForm: FormData) {
       .where(eq(tasksTable.id, taskId));
 
     updateTag("taskCache");
-    return { success: true };
   } catch (error) {
     console.error("Failed to toggle task:", error);
-    return { success: false };
   }
 }
