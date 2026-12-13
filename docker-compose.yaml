@@ -24,13 +24,15 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: builder # Stop the Docker build at the builder stage
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app_secret}@db:5432/${POSTGRES_DB:-appdb}
-      NODE_ENV: production
+      NODE_ENV: development # Run in development mode
+    entrypoint: ["npm", "run", "dev"] # Override the Dockerfile's default ENTRYPOINT to run the Next.js development server instead
     ports:
       - "3000:3000"
 
