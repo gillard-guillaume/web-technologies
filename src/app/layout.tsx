@@ -1,13 +1,17 @@
 import "./globals.css";
 
+import { connection } from "next/server";
+
 import NavBar from "@/src/components/navbar";
 import Footer from "@/src/components/footer";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await connection();
+
   return (
     <html>
       <body className="flex h-screen flex-col overflow-hidden">
