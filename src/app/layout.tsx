@@ -10,9 +10,13 @@ export default function RootLayout({
 }) {
   return (
     <html>
-      <body className="min-h-screen flex flex-col bg-gray-500">
+      <body className="flex h-screen flex-col overflow-hidden">
         <NavBar />
-        <main className="flex-1">{children}</main>
+
+        <main className="min-h-0 flex-1 overflow-y-auto bg-[#003B5C]">
+          {children}
+        </main>
+
         <Footer />
       </body>
     </html>
