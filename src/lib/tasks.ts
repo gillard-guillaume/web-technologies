@@ -1,43 +1,71 @@
 "use server";
-import { updateTag } from "next/cache";
-import { cacheTag } from "next/cache";
+
+import { updateTag, cacheTag } from "next/cache";
+import { eq } from "drizzle-orm";
+
 import { db } from "@/src/db";
 import { tasksTable } from "@/src/db/schema";
-import { eq } from "drizzle-orm";
+
+export type TaskActionState = {
+  success: boolean | null;
+};
 
 export async function getTasks() {
   "use cache";
   cacheTag("taskCache");
-  const taskList = await db.select().from(tasksTable);
-  return taskList;
+
+  return await db.select().from(tasksTable);
 }
 
-export async function createTask(createTaskForm: FormData) {
-  const newTask = createTaskForm.get("inputTask")?.toString();
-  if (newTask) {
-    await db.insert(tasksTable).values({ title: newTask });
+export async function createTask(
+  prevState: TaskActionState,
+  formData: FormData,
+) {
+  const title = formData.get("inputTask")?.toString().trim();
+
+  if (!title) return { success: false };
+
+  try {
+    await db.insert(tasksTable).values({ title });
+    updateTag("taskCache");
+
+    return { success: true };
+  } catch (error) {
+    console.error("Failed to create task:", error);
+    return { success: false };
   }
-  updateTag("taskCache");
 }
 
-export async function deleteTask(deleteTaskForm: FormData) {
-  const taskId = deleteTaskForm.get("taskId")?.toString();
-  if (!taskId) return;
+export async function deleteTask(formData: FormData) {
+  const taskId = formData.get("taskId")?.toString();
+  if (!taskId) return { success: false };
 
-  await db.delete(tasksTable).where(eq(tasksTable.id, taskId));
-  updateTag("taskCache");
+  try {
+    await db.delete(tasksTable).where(eq(tasksTable.id, taskId));
+    updateTag("taskCache");
+    return { success: true };
+  } catch (error) {
+    console.error("Failed to delete task:", error);
+    return { success: false };
+  }
 }
 
 export async function toggleTaskDone(taskForm: FormData) {
   const taskId = taskForm.get("taskId")?.toString();
   const done = taskForm.get("done")?.toString() === "true";
 
-  if (!taskId) return;
+  if (!taskId) return { success: false };
 
-  await db
-    .update(tasksTable)
-    .set({ done: !done })
-    .where(eq(tasksTable.id, taskId));
+  try {
+    await db
+      .update(tasksTable)
+      .set({ done: !done })
+      .where(eq(tasksTable.id, taskId));
 
-  updateTag("taskCache");
+    updateTag("taskCache");
+    return { success: true };
+  } catch (error) {
+    console.error("Failed to toggle task:", error);
+    return { success: false };
+  }
 }

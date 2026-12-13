@@ -1,8 +1,21 @@
+import { connection } from "next/server";
+
 import { getTasks } from "@/src/lib/tasks";
 import TaskItem from "./task-item";
 
 export default async function TaskList() {
-  const taskList = await getTasks();
+  await connection();
+
+  let taskList: Awaited<ReturnType<typeof getTasks>>;
+
+  try {
+    taskList = await getTasks();
+  } catch (error) {
+    console.error("Failed to fetch tasks:", error);
+
+    return <p>Unable to connect to the database.</p>;
+  }
+
   const activeTasks = taskList.filter((task) => !task.done);
   const completedTasks = taskList.filter((task) => task.done);
 
