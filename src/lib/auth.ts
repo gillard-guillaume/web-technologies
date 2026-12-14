@@ -126,8 +126,6 @@ export async function login(
 
     redirect("/blog");
   } catch (error) {
-    // redirect() lance une exception interne dans Next.js.
-    // Il ne faut donc pas intercepter cette exception ici.
     if (
       error &&
       typeof error === "object" &&

@@ -28,6 +28,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       NODE_ENV: development # Run in development mode
+      SECRET: ${SECRET:?SECRET is required}
       WATCHPACK_POLLING: "true"
     command: sh -c "if [ ! -x node_modules/.bin/next ]; then npm install; fi && node scripts/migrate.mjs && npm run dev"
     ports:
