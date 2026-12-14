@@ -17,10 +17,8 @@ export default function AuthPage() {
         <button
           type="button"
           onClick={() => setActiveTab("login")}
-          className={`flex-1 rounded-md py-2 font-semibold ${
-            activeTab === "login"
-              ? "bg-[#005B5C] text-[#F0E5D8]"
-              : "text-[#A2C2D4]"
+          className={`form-button flex-1 ${
+            activeTab === "login" ? "" : "opacity-60"
           }`}
         >
           Login
@@ -29,10 +27,8 @@ export default function AuthPage() {
         <button
           type="button"
           onClick={() => setActiveTab("signup")}
-          className={`flex-1 rounded-md py-2 font-semibold ${
-            activeTab === "signup"
-              ? "bg-[#005B5C] text-[#F0E5D8]"
-              : "text-[#A2C2D4]"
+          className={`form-button flex-1 ${
+            activeTab === "signup" ? "" : "opacity-60"
           }`}
         >
           Sign Up

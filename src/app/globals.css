@@ -23,3 +23,27 @@ body {
     --foreground: #ededed;
   }
 }
+
+@layer components {
+  .bordered-box {
+    @apply rounded-xl border border-[#A2C2D4]/40;
+  }
+  .content-title {
+    @apply text-xl font-bold text-[#F0E5D8];
+  }
+  .content-date {
+    @apply mt-2 text-sm font-medium text-[#A2C2D4];
+  }
+  .content-description {
+    @apply mt-3 text-sm leading-relaxed;
+  }
+  .hover-shadow {
+    @apply shadow-sm transition-shadow duration-200 hover:shadow-md;
+  }
+  .form-input {
+    @apply rounded-lg border border-[#A2C2D4]/40 bg-[#001F3F] px-4 py-2 text-[#F0E5D8] outline-none;
+  }
+  .form-button {
+    @apply inline-block rounded-lg bg-[#005B5C] px-6 py-2 font-semibold text-[#F0E5D8] transition-colors hover:bg-[#003B5C];
+  }
+}
