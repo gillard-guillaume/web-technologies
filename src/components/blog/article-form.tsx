@@ -14,17 +14,14 @@ export default function ArticleForm() {
   );
 
   return (
-    <form
-      action={formAction}
-      className="flex flex-col gap-4 rounded-xl border border-[#A2C2D4]/40 p-6"
-    >
-      <h2 className="text-xl font-bold text-[#F0E5D8]">Add a new article</h2>
+    <form action={formAction} className="flex flex-col gap-4 bordered-box p-6">
+      <h2 className="content-title">Add a new article</h2>
 
       <input
         name="title"
         placeholder="Article title"
         required
-        className="rounded-lg border border-[#A2C2D4]/40 bg-[#001F3F] px-4 py-2 text-[#F0E5D8] outline-none placeholder:text-[#A2C2D4] focus:border-[#A2C2D4]"
+        className="form-input"
       />
 
       <textarea
@@ -32,14 +29,10 @@ export default function ArticleForm() {
         placeholder="Write your article..."
         rows={5}
         required
-        className="resize-y rounded-lg border border-[#A2C2D4]/40 bg-[#001F3F] px-4 py-2 text-[#F0E5D8] outline-none placeholder:text-[#A2C2D4] focus:border-[#A2C2D4]"
+        className="form-input resize-y"
       />
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="rounded-lg bg-[#005B5C] px-6 py-2 font-semibold text-[#F0E5D8] transition-colors hover:bg-[#003B5C] disabled:opacity-50"
-      >
+      <button type="submit" disabled={isPending} className="form-button">
         {isPending ? "Adding..." : "Add Article"}
       </button>
 

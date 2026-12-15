@@ -14,25 +14,18 @@ export default function TaskForm() {
   );
 
   return (
-    <form
-      action={formAction}
-      className="mt-6 rounded-xl border border-[#A2C2D4]/40 p-6"
-    >
-      <h2 className="mb-4 text-xl font-bold text-[#F0E5D8]">Add a new task</h2>
+    <form action={formAction} className="mt-6 bordered-box p-6">
+      <h2 className="content-title mb-4">Add a new task</h2>
 
       <section className="flex gap-3">
         <input
           name="inputTask"
           required
           placeholder="Enter new task..."
-          className="min-w-0 flex-1 rounded-lg border border-[#A2C2D4]/40 bg-[#001F3F] px-4 py-2 text-[#F0E5D8] outline-none placeholder:text-[#A2C2D4] focus:border-[#A2C2D4]"
+          className="form-input"
         />
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="rounded-lg bg-[#005B5C] px-6 py-2 font-semibold text-[#F0E5D8] transition-colors hover:bg-[#003B5C] disabled:opacity-50"
-        >
+        <button type="submit" disabled={isPending} className="form-button">
           {isPending ? "Adding..." : "Add Task"}
         </button>
       </section>

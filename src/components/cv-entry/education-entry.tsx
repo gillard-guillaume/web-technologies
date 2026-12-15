@@ -11,9 +11,9 @@ type EducationEntryProps = {
 
 export default function EducationEntry(props: EducationEntryProps) {
   return (
-    <article className="rounded-xl border border-[#A2C2D4]/40 p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
-      <h3 className="text-xl font-bold text-[#F0E5D8]">{props.title}</h3>
-      <p className="mt-2 text-sm font-medium text-[#A2C2D4]">
+    <article className="bordered-box hover-shadow p-6">
+      <h3 className="content-title">{props.title}</h3>
+      <p className="content-date">
         {props.startDate.toLocaleDateString("en-GB")},{" "}
         {props.endDate ? props.endDate.toLocaleDateString("en-GB") : "Present"}
       </p>

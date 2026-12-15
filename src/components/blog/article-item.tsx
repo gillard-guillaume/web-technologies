@@ -24,7 +24,7 @@ export default function ArticleItem(props: ArticleItemProps) {
   );
 
   return (
-    <li className="rounded-xl border border-[#A2C2D4]/40 p-4 text-[#F0E5D8]">
+    <li className="bordered-box p-4">
       {isEditing ? (
         <form action={formAction} className="flex flex-col gap-4">
           <input type="hidden" name="articleId" value={props.article.id} />
@@ -33,7 +33,7 @@ export default function ArticleItem(props: ArticleItemProps) {
             name="title"
             defaultValue={props.article.title}
             required
-            className="rounded-lg border border-[#A2C2D4]/40 bg-[#001F3F] px-4 py-2 text-[#F0E5D8] outline-none focus:border-[#A2C2D4]"
+            className="form-input resize-y"
           />
 
           <textarea
@@ -45,18 +45,14 @@ export default function ArticleItem(props: ArticleItemProps) {
           />
 
           <div className="flex gap-3">
-            <button
-              type="submit"
-              disabled={isPending}
-              className="rounded-lg bg-[#005B5C] px-4 py-2 font-semibold transition-colors hover:bg-[#003B5C] disabled:opacity-50"
-            >
+            <button type="submit" disabled={isPending} className="form-button">
               {isPending ? "Saving..." : "Save"}
             </button>
 
             <button
               type="button"
               onClick={() => setIsEditing(false)}
-              className="rounded-lg border border-[#A2C2D4]/40 px-4 py-2 transition-colors hover:bg-[#003B5C]"
+              className="rounded-lg border border-[#A2C2D4]/40 px-6 py-2 font-semibold text-[#F0E5D8] transition-colors hover:bg-[#003B5C]"
             >
               Cancel
             </button>
@@ -76,7 +72,7 @@ export default function ArticleItem(props: ArticleItemProps) {
         </form>
       ) : (
         <>
-          <h2 className="mb-2 text-xl font-bold">{props.article.title}</h2>
+          <h2 className="content-title">{props.article.title}</h2>
 
           <p className="mb-2 text-sm text-[#A2C2D4]">
             {props.article.date.toLocaleDateString("en-GB")} by{" "}

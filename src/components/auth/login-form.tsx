@@ -20,7 +20,7 @@ export default function LoginForm() {
         type="text"
         placeholder="Username"
         required
-        className="rounded-lg border border-[#A2C2D4]/40 bg-[#001F3F] px-4 py-2 text-[#F0E5D8] outline-none"
+        className="form-input"
       />
 
       <input
@@ -28,14 +28,10 @@ export default function LoginForm() {
         type="password"
         placeholder="Password"
         required
-        className="rounded-lg border border-[#A2C2D4]/40 bg-[#001F3F] px-4 py-2 text-[#F0E5D8] outline-none"
+        className="form-input"
       />
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="rounded-lg bg-[#005B5C] px-6 py-2 font-semibold text-[#F0E5D8] hover:bg-[#003B5C] disabled:opacity-50"
-      >
+      <button type="submit" disabled={isPending} className="form-button">
         {isPending ? "Logging in..." : "Login"}
       </button>
 

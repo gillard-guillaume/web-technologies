@@ -10,7 +10,7 @@ type TaskItemProps = {
 
 export default function TaskItem(props: TaskItemProps) {
   return (
-    <li className="flex items-center justify-between gap-4 rounded-xl border border-[#A2C2D4]/40 p-4 shadow-sm">
+    <li className="flex items-center justify-between gap-4 bordered-box p-4 shadow-sm">
       <section className="flex items-center gap-3">
         <form action={toggleTaskDone}>
           <input type="hidden" name="taskId" value={props.task.id} />
