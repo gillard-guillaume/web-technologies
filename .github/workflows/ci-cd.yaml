@@ -112,9 +112,19 @@ jobs:
             docker compose -f docker-compose.prod.yaml pull app
             docker compose -f docker-compose.prod.yaml up -d --remove-orphans
 
-            echo "Checking application health at /api/health..."
+            APP_PORT=$(docker compose -f docker-compose.prod.yaml config --format json | jq -r '.services.app.ports[0].published')
+
+            APP_PORT=$(docker compose -f docker-compose.prod.yaml config --format json | jq -r '.services.app.ports[0].published')
+
+            if [ -z "$APP_PORT" ] || [ "$APP_PORT" = "null" ]; then
+              echo "Could not determine APP_PORT!"
+              exit 1
+            fi
+
+            echo "Checking application health at /api/health on port ${APP_PORT}..."
+
             for i in $(seq 1 15); do
-              if curl -fsS http://127.0.0.1:3000/api/health; then
+              if curl -fsS "http://127.0.0.1:${APP_PORT}/api/health"; then
                 echo ""
                 echo "Deployment successful ($IMAGE_TAG)"
                 docker image prune -f
