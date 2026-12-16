@@ -85,7 +85,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT || 22 }}
-          source: "docker-compose.prod.yml"
+          source: "docker-compose.prod.yaml"
           target: ${{ secrets.VM_APP_DIR }}
 
       - name: Deploy to VM via SSH
@@ -99,8 +99,8 @@ jobs:
           script: |
             cd "${{ secrets.VM_APP_DIR }}"
             export IMAGE_TAG="${{ needs.build-and-push.outputs.sha }}"
-            docker compose -f docker-compose.prod.yml pull app
-            docker compose -f docker-compose.prod.yml up -d --remove-orphans
+            docker compose -f docker-compose.prod.yaml pull app
+            docker compose -f docker-compose.prod.yaml up -d --remove-orphans
 
             echo "Checking application health at /api/health..."
             for i in $(seq 1 15); do
@@ -114,5 +114,5 @@ jobs:
             done
 
             echo "Health check failed!"
-            docker compose -f docker-compose.prod.yml logs --tail=50 app
+            docker compose -f docker-compose.prod.yaml logs --tail=50 app
             exit 1
