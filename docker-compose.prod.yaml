@@ -28,7 +28,7 @@ services:
       NODE_ENV: production
       SECRET: ${SECRET:?SECRET is required}
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "${APP_PORT:?APP_PORT is required}:3000"
     networks:
       - backend
 
